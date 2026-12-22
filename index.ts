@@ -139,8 +139,8 @@ const upperLayer: KT.KarabinerMapping[] = [
 
 // == Symbol layer ===============================
 // ___  '   <   >   "   %   ~   &   (   )   _ 
-// ___  !   -   +   =   #   `   |   {   }   ? 
-// ___  ^   /   *   $   \   @   .   [   ]  ___
+// ___  !   -   +   =   #   `   .   {   }   ? 
+// ___  ^   /   *   $   \   @   |   [   ]  ___
 //
 // Left symbol layer (held with ;) also has j = ↓ and k = ↑ (vim-style).
 const symbolLayerLeft: KT.KarabinerMapping[] = [
@@ -184,14 +184,14 @@ const symbolLayerRight: KT.KarabinerMapping[] = [
     none({ from: "close_bracket" }),
     none({ from: "backslash" }),
     mapping({ from: "h", to: "grave_accent_and_tilde" }),
-    mapping({ from: "j", to: "backslash", toModifiers: ["left_shift"] }),
+    mapping({ from: "j", to: "period" }),
     mapping({ from: "k", to: "open_bracket", toModifiers: ["left_shift"] }),
     mapping({ from: "l", to: "close_bracket", toModifiers: ["left_shift"] }),
     mapping({ from: "semicolon", to: "slash", toModifiers: ["left_shift"] }),
     none({ from: "quote" }),
     mapping({ from: "return_or_enter", to: "slash", toModifiers: ["left_shift"] }),
     mapping({ from: "n", to: "2", toModifiers: ["left_shift"] }),
-    mapping({ from: "m", to: "period" }),
+    mapping({ from: "m", to: "backslash", toModifiers: ["left_shift"] }),
     mapping({ from: "comma", to: "open_bracket" }),
     mapping({ from: "period", to: "close_bracket" }),
     none({ from: "slash" }),

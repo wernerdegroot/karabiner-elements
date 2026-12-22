@@ -843,10 +843,7 @@
                 },
                 "to": [
                   {
-                    "key_code": "backslash",
-                    "modifiers": [
-                      "left_shift"
-                    ]
+                    "key_code": "period"
                   }
                 ]
               },
@@ -1022,7 +1019,10 @@
                 },
                 "to": [
                   {
-                    "key_code": "period"
+                    "key_code": "backslash",
+                    "modifiers": [
+                      "left_shift"
+                    ]
                   }
                 ]
               },
