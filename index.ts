@@ -128,7 +128,7 @@ const upperLayer: KT.KarabinerMapping[] = [
     none({ from: "open_bracket", fromModifiers: ["shift"] }),
     none({ from: "close_bracket", fromModifiers: ["shift"] }),
     none({ from: "backslash", fromModifiers: ["shift"] }),
-    none({ from: "semicolon", fromModifiers: ["shift"] }),
+    ifLayer("upper-layer")(none({ from: "semicolon", fromModifiers: ["shift"] })),
     none({ from: "quote", fromModifiers: ["shift"] }),
     none({ from: "return_or_enter", fromModifiers: ["shift"] }),
     none({ from: "right_shift", fromModifiers: ["shift"] }),
