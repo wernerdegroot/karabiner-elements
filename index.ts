@@ -141,6 +141,8 @@ const upperLayer: KT.KarabinerMapping[] = [
 // ___  '   <   >   "   %   ~   &   (   )   _ 
 // ___  !   -   +   =   #   `   |   {   }   ? 
 // ___  ^   /   *   $   \   @   .   [   ]  ___
+//
+// Left symbol layer (held with ;) also has j = ↓ and k = ↑ (vim-style).
 const symbolLayerLeft: KT.KarabinerMapping[] = [
     none({ from: "tab" }),
     mapping({ from: "q", to: "quote" }),
@@ -156,6 +158,8 @@ const symbolLayerLeft: KT.KarabinerMapping[] = [
     mapping({ from: "d", to: "equal_sign", toModifiers: ["left_shift"] }),
     mapping({ from: "f", to: "equal_sign" }),
     mapping({ from: "g", to: "3", toModifiers: ["right_shift"] }),
+    mapping({ from: "j", to: "down_arrow" }),
+    mapping({ from: "k", to: "up_arrow" }),
     none({ from: "left_shift" }),
     mapping({ from: "z", to: "6", toModifiers: ["right_shift"] }),
     mapping({ from: "x", to: "slash" }),

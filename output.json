@@ -366,6 +366,52 @@
                 ],
                 "type": "basic",
                 "from": {
+                  "key_code": "j",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "down_arrow"
+                  }
+                ]
+              },
+              {
+                "conditions": [
+                  {
+                    "name": "symbol-layer-left",
+                    "type": "variable_if",
+                    "value": 1
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "k",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "up_arrow"
+                  }
+                ]
+              },
+              {
+                "conditions": [
+                  {
+                    "name": "symbol-layer-left",
+                    "type": "variable_if",
+                    "value": 1
+                  }
+                ],
+                "type": "basic",
+                "from": {
                   "key_code": "left_shift",
                   "modifiers": {
                     "optional": [
