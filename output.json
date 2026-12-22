@@ -473,6 +473,32 @@
                 },
                 "to": [
                   {
+                    "key_code": "4",
+                    "modifiers": [
+                      "left_shift"
+                    ]
+                  }
+                ]
+              },
+              {
+                "conditions": [
+                  {
+                    "name": "symbol-layer-left",
+                    "type": "variable_if",
+                    "value": 1
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "b",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "to": [
+                  {
                     "key_code": "backslash"
                   }
                 ]
@@ -926,7 +952,7 @@
                   {
                     "key_code": "2",
                     "modifiers": [
-                      "right_shift"
+                      "left_shift"
                     ]
                   }
                 ]
@@ -950,11 +976,7 @@
                 },
                 "to": [
                   {
-                    "key_code": "spacebar",
-                    "modifiers": [
-                      "left_control",
-                      "left_command"
-                    ]
+                    "key_code": "period"
                   }
                 ]
               },
@@ -1023,10 +1045,7 @@
                 },
                 "to": [
                   {
-                    "key_code": "4",
-                    "modifiers": [
-                      "right_shift"
-                    ]
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -1049,10 +1068,7 @@
                 },
                 "to": [
                   {
-                    "key_code": "4",
-                    "modifiers": [
-                      "right_shift"
-                    ]
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -1388,19 +1404,7 @@
                 },
                 "to": [
                   {
-                    "set_variable": {
-                      "name": "navigation-layer",
-                      "value": 0
-                    }
-                  },
-                  {
-                    "set_notification_message": {
-                      "id": "navigation-layer",
-                      "text": ""
-                    }
-                  },
-                  {
-                    "key_code": "delete_or_backspace"
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -2194,7 +2198,19 @@
                 },
                 "to": [
                   {
-                    "key_code": "vk_none"
+                    "set_variable": {
+                      "name": "navigation-layer",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "navigation-layer",
+                      "text": ""
+                    }
+                  },
+                  {
+                    "key_code": "delete_or_backspace"
                   }
                 ]
               },
@@ -2634,25 +2650,7 @@
                 },
                 "to": [
                   {
-                    "set_variable": {
-                      "name": "visual-mode-layer",
-                      "value": 0
-                    }
-                  },
-                  {
-                    "set_variable": {
-                      "name": "navigation-layer",
-                      "value": 0
-                    }
-                  },
-                  {
-                    "set_notification_message": {
-                      "id": "navigation-layer",
-                      "text": ""
-                    }
-                  },
-                  {
-                    "key_code": "delete_or_backspace"
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -3485,7 +3483,25 @@
                 },
                 "to": [
                   {
-                    "key_code": "vk_none"
+                    "set_variable": {
+                      "name": "visual-mode-layer",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "set_variable": {
+                      "name": "navigation-layer",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "navigation-layer",
+                      "text": ""
+                    }
+                  },
+                  {
+                    "key_code": "delete_or_backspace"
                   }
                 ]
               },
@@ -3880,7 +3896,7 @@
                 },
                 "to": [
                   {
-                    "key_code": "p"
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -4282,7 +4298,7 @@
                 },
                 "to": [
                   {
-                    "key_code": "semicolon"
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -4338,7 +4354,7 @@
                 },
                 "to": [
                   {
-                    "key_code": "semicolon"
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -4646,7 +4662,7 @@
                 },
                 "to": [
                   {
-                    "key_code": "slash"
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -4674,7 +4690,7 @@
                 },
                 "to": [
                   {
-                    "key_code": "slash"
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -5766,7 +5782,7 @@
                 },
                 "to": [
                   {
-                    "key_code": "f10"
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -5794,7 +5810,7 @@
                 },
                 "to": [
                   {
-                    "key_code": "vk_none"
+                    "key_code": "f10"
                   }
                 ]
               },
@@ -5813,7 +5829,7 @@
                 },
                 "to": [
                   {
-                    "key_code": "delete_forward"
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -5856,13 +5872,6 @@
                 ]
               },
               {
-                "conditions": [
-                  {
-                    "name": "upper-layer",
-                    "type": "variable_if",
-                    "value": 1
-                  }
-                ],
                 "type": "basic",
                 "from": {
                   "key_code": "semicolon",
@@ -5877,10 +5886,7 @@
                 },
                 "to": [
                   {
-                    "key_code": "semicolon",
-                    "modifiers": [
-                      "left_shift"
-                    ]
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -5904,13 +5910,6 @@
                 ]
               },
               {
-                "conditions": [
-                  {
-                    "name": "upper-layer",
-                    "type": "variable_if",
-                    "value": 1
-                  }
-                ],
                 "type": "basic",
                 "from": {
                   "key_code": "return_or_enter",
@@ -5925,32 +5924,7 @@
                 },
                 "to": [
                   {
-                    "key_code": "semicolon",
-                    "modifiers": [
-                      "left_shift"
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "basic",
-                "from": {
-                  "key_code": "slash",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ],
-                    "mandatory": [
-                      "shift"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "key_code": "slash",
-                    "modifiers": [
-                      "left_shift"
-                    ]
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -5969,10 +5943,7 @@
                 },
                 "to": [
                   {
-                    "key_code": "slash",
-                    "modifiers": [
-                      "left_shift"
-                    ]
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -5998,7 +5969,33 @@
                 },
                 "to": [
                   {
-                    "key_code": "comma",
+                    "key_code": "semicolon"
+                  }
+                ]
+              },
+              {
+                "conditions": [
+                  {
+                    "name": "upper-layer",
+                    "type": "variable_if",
+                    "value": 1
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "period",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ],
+                    "mandatory": [
+                      "shift"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "semicolon",
                     "modifiers": [
                       "left_shift"
                     ]
@@ -6024,10 +6021,7 @@
                 },
                 "to": [
                   {
-                    "key_code": "comma"
-                  },
-                  {
-                    "key_code": "tab"
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -6050,10 +6044,7 @@
                 },
                 "to": [
                   {
-                    "key_code": "q",
-                    "modifiers": [
-                      "left_command"
-                    ]
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -6076,10 +6067,7 @@
                 },
                 "to": [
                   {
-                    "key_code": "w",
-                    "modifiers": [
-                      "left_command"
-                    ]
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -6102,7 +6090,7 @@
                 },
                 "to": [
                   {
-                    "shell_command": "afplay /System/Library/Sounds/Basso.aiff"
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -6125,10 +6113,7 @@
                 },
                 "to": [
                   {
-                    "key_code": "r",
-                    "modifiers": [
-                      "left_command"
-                    ]
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -6151,10 +6136,7 @@
                 },
                 "to": [
                   {
-                    "key_code": "t",
-                    "modifiers": [
-                      "left_command"
-                    ]
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -6177,7 +6159,7 @@
                 },
                 "to": [
                   {
-                    "shell_command": "afplay /System/Library/Sounds/Basso.aiff"
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -6200,7 +6182,7 @@
                 },
                 "to": [
                   {
-                    "shell_command": "afplay /System/Library/Sounds/Basso.aiff"
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -6223,7 +6205,7 @@
                 },
                 "to": [
                   {
-                    "shell_command": "afplay /System/Library/Sounds/Basso.aiff"
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -6246,7 +6228,7 @@
                 },
                 "to": [
                   {
-                    "shell_command": "afplay /System/Library/Sounds/Basso.aiff"
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -6269,7 +6251,7 @@
                 },
                 "to": [
                   {
-                    "shell_command": "afplay /System/Library/Sounds/Basso.aiff"
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -6292,10 +6274,7 @@
                 },
                 "to": [
                   {
-                    "key_code": "comma"
-                  },
-                  {
-                    "key_code": "delete_or_backspace"
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -6318,7 +6297,7 @@
                 },
                 "to": [
                   {
-                    "shell_command": "afplay /System/Library/Sounds/Basso.aiff"
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -6341,7 +6320,7 @@
                 },
                 "to": [
                   {
-                    "shell_command": "afplay /System/Library/Sounds/Basso.aiff"
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -6364,10 +6343,7 @@
                 },
                 "to": [
                   {
-                    "key_code": "comma"
-                  },
-                  {
-                    "key_code": "delete_or_backspace"
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -6390,10 +6366,7 @@
                 },
                 "to": [
                   {
-                    "key_code": "comma"
-                  },
-                  {
-                    "key_code": "escape"
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -6539,7 +6512,7 @@
                 },
                 "to": [
                   {
-                    "shell_command": "afplay /System/Library/Sounds/Basso.aiff"
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -6562,7 +6535,7 @@
                 },
                 "to": [
                   {
-                    "shell_command": "afplay /System/Library/Sounds/Basso.aiff"
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -6585,7 +6558,7 @@
                 },
                 "to": [
                   {
-                    "shell_command": "afplay /System/Library/Sounds/Basso.aiff"
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -6608,7 +6581,7 @@
                 },
                 "to": [
                   {
-                    "shell_command": "afplay /System/Library/Sounds/Basso.aiff"
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -6657,7 +6630,7 @@
                 },
                 "to": [
                   {
-                    "shell_command": "afplay /System/Library/Sounds/Basso.aiff"
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -6706,7 +6679,7 @@
                 },
                 "to": [
                   {
-                    "shell_command": "afplay /System/Library/Sounds/Basso.aiff"
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -6729,10 +6702,7 @@
                 },
                 "to": [
                   {
-                    "key_code": "z",
-                    "modifiers": [
-                      "left_command"
-                    ]
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -6755,10 +6725,7 @@
                 },
                 "to": [
                   {
-                    "key_code": "x",
-                    "modifiers": [
-                      "left_command"
-                    ]
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -6781,10 +6748,7 @@
                 },
                 "to": [
                   {
-                    "key_code": "c",
-                    "modifiers": [
-                      "left_command"
-                    ]
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -6807,10 +6771,7 @@
                 },
                 "to": [
                   {
-                    "key_code": "v",
-                    "modifiers": [
-                      "left_command"
-                    ]
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -6833,7 +6794,7 @@
                 },
                 "to": [
                   {
-                    "shell_command": "afplay /System/Library/Sounds/Basso.aiff"
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -6856,7 +6817,7 @@
                 },
                 "to": [
                   {
-                    "shell_command": "afplay /System/Library/Sounds/Basso.aiff"
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -6879,7 +6840,7 @@
                 },
                 "to": [
                   {
-                    "shell_command": "afplay /System/Library/Sounds/Basso.aiff"
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -6902,7 +6863,7 @@
                 },
                 "to": [
                   {
-                    "shell_command": "afplay /System/Library/Sounds/Basso.aiff"
+                    "key_code": "period"
                   }
                 ]
               },
@@ -6925,7 +6886,7 @@
                 },
                 "to": [
                   {
-                    "shell_command": "afplay /System/Library/Sounds/Basso.aiff"
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -6948,7 +6909,7 @@
                 },
                 "to": [
                   {
-                    "shell_command": "afplay /System/Library/Sounds/Basso.aiff"
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -7180,25 +7141,9 @@
                     ]
                   }
                 },
-                "to_if_alone": [
-                  {
-                    "key_code": "delete_or_backspace"
-                  }
-                ],
                 "to": [
                   {
-                    "set_variable": {
-                      "name": "symbol-layer-left",
-                      "value": 1
-                    }
-                  }
-                ],
-                "to_after_key_up": [
-                  {
-                    "set_variable": {
-                      "name": "symbol-layer-left",
-                      "value": 0
-                    }
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -7244,25 +7189,9 @@
                     ]
                   }
                 },
-                "to_if_alone": [
-                  {
-                    "key_code": "delete_or_backspace"
-                  }
-                ],
                 "to": [
                   {
-                    "set_variable": {
-                      "name": "symbol-layer-left",
-                      "value": 1
-                    }
-                  }
-                ],
-                "to_after_key_up": [
-                  {
-                    "set_variable": {
-                      "name": "symbol-layer-left",
-                      "value": 0
-                    }
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -7458,9 +7387,25 @@
                     ]
                   }
                 },
-                "to": [
+                "to_if_alone": [
                   {
                     "key_code": "return_or_enter"
+                  }
+                ],
+                "to": [
+                  {
+                    "set_variable": {
+                      "name": "symbol-layer-left",
+                      "value": 1
+                    }
+                  }
+                ],
+                "to_after_key_up": [
+                  {
+                    "set_variable": {
+                      "name": "symbol-layer-left",
+                      "value": 0
+                    }
                   }
                 ]
               },
@@ -7468,6 +7413,22 @@
                 "type": "basic",
                 "from": {
                   "key_code": "quote",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "vk_none"
+                  }
+                ]
+              },
+              {
+                "type": "basic",
+                "from": {
+                  "key_code": "backslash",
                   "modifiers": {
                     "optional": [
                       "any"
@@ -7492,7 +7453,7 @@
                 },
                 "to": [
                   {
-                    "key_code": "return_or_enter"
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -7694,9 +7655,28 @@
                     ]
                   }
                 },
+                "to_if_alone": [
+                  {
+                    "key_code": "delete_or_backspace"
+                  }
+                ],
                 "to": [
                   {
-                    "key_code": "period"
+                    "set_variable": {
+                      "name": "upper-layer",
+                      "value": 1
+                    }
+                  },
+                  {
+                    "key_code": "right_shift"
+                  }
+                ],
+                "to_after_key_up": [
+                  {
+                    "set_variable": {
+                      "name": "upper-layer",
+                      "value": 0
+                    }
                   }
                 ]
               },
@@ -7712,21 +7692,7 @@
                 },
                 "to": [
                   {
-                    "set_variable": {
-                      "name": "upper-layer",
-                      "value": 1
-                    }
-                  },
-                  {
-                    "key_code": "right_shift"
-                  }
-                ],
-                "to_after_key_up": [
-                  {
-                    "set_variable": {
-                      "name": "upper-layer",
-                      "value": 0
-                    }
+                    "key_code": "vk_none"
                   }
                 ]
               },
@@ -7742,21 +7708,7 @@
                 },
                 "to": [
                   {
-                    "set_variable": {
-                      "name": "upper-layer",
-                      "value": 1
-                    }
-                  },
-                  {
-                    "key_code": "right_shift"
-                  }
-                ],
-                "to_after_key_up": [
-                  {
-                    "set_variable": {
-                      "name": "upper-layer",
-                      "value": 0
-                    }
+                    "key_code": "vk_none"
                   }
                 ]
               }

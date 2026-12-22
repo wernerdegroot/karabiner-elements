@@ -40,10 +40,11 @@ const baseLayerLeftShift: KT.KarabinerMapping = {
     ]
 };
 
-function baseLayerRightShiftFor(keyCode: string): KT.KarabinerMapping {
+function baseLayerRightShiftFor(keyCode: string, tapKey?: string): KT.KarabinerMapping {
     return {
         type: "basic",
         ...from({ from: keyCode }),
+        ...(tapKey === undefined ? {} : { to_if_alone: [{ key_code: tapKey }] }),
         to: [
             {
                 set_variable: {
@@ -67,9 +68,9 @@ function baseLayerRightShiftFor(keyCode: string): KT.KarabinerMapping {
 }
 
 // == Base layer =================================
-// TAB  q   w   e   r   t   y   u   i   o   p  BSP
+// TAB  q   w   e   r   t   y   u   i   o   p 
 // ESC  a   s   d   f   g   h   j   k   l  RET
-// ___  z   x   c   v   b   n   m   ,   .  ___
+// ___  z   x   c   v   b   n   m   ,  BSP ___
 const baseLayer: KT.KarabinerMapping[] = [
     duo({ from: "tab", to: "tab", activate: "symbol-layer-right" }),
     simple({ key: "q" }),
@@ -82,18 +83,10 @@ const baseLayer: KT.KarabinerMapping[] = [
     simple({ key: "i" }),
     simple({ key: "o" }),
     simple({ key: "p" }),
-    duo({
-        from: "open_bracket",
-        to: "delete_or_backspace",
-        activate: "symbol-layer-left"
-    }),
+    none({ from: "open_bracket" }),
     none({ from: "close_bracket" }),
     none({ from: "backslash" }),
-    duo({
-        from: "delete_or_backspace",
-        to: "delete_or_backspace",
-        activate: "symbol-layer-left"
-    }),
+    none({ from: "delete_or_backspace" }),
     duo({
         from: "caps_lock",
         to: "escape",
@@ -109,9 +102,10 @@ const baseLayer: KT.KarabinerMapping[] = [
     simple({ key: "j" }),
     simple({ key: "k" }),
     simple({ key: "l" }),
-    mapping({ from: "semicolon", to: "return_or_enter" }),
+    duo({ from: "semicolon", to: "return_or_enter", activate: "symbol-layer-left" }),
     none({ from: "quote" }),
-    mapping({ from: "return_or_enter", to: "return_or_enter" }),
+    none({ from: "backslash" }),
+    none({ from: "return_or_enter" }),
     baseLayerLeftShift,
     simple({ key: "z" }),
     simple({ key: "x" }),
@@ -121,52 +115,32 @@ const baseLayer: KT.KarabinerMapping[] = [
     simple({ key: "n" }),
     simple({ key: "m" }),
     duo({ from: "comma", to: "comma", activate: "modifier-layer" }),
-    simple({ key: "period" }),
-    baseLayerRightShiftFor("slash"),
-    baseLayerRightShiftFor("right_shift")
+    baseLayerRightShiftFor("period", "delete_or_backspace"),
+    none({ from: "slash" }),
+    none({ from: "right_shift" })
 ];
 
 // == Upper layer ================================
-// ___  Q   W   E   R   T   Y   U   I   O   P  DEL
-// ___  A   S   D   F   G   H   J   K   L   :
-// ___  Z   X   C   V   B   N   M   <   >   ?
+// ___  Q   W   E   R   T   Y   U   I   O   P 
+// ___  A   S   D   F   G   H   J   K   L  ___
+// ___  Z   X   C   V   B   N   M   ;   :  ___
 const upperLayer: KT.KarabinerMapping[] = [
-    mapping({ from: "open_bracket", fromModifiers: ["shift"], to: "delete_forward" }),
+    none({ from: "open_bracket", fromModifiers: ["shift"] }),
     none({ from: "close_bracket", fromModifiers: ["shift"] }),
     none({ from: "backslash", fromModifiers: ["shift"] }),
-    ifLayer("upper-layer")(
-        mapping({
-            from: "semicolon",
-            fromModifiers: ["shift"],
-            to: "semicolon",
-            toModifiers: ["left_shift"]
-        })
-    ),
+    none({ from: "semicolon", fromModifiers: ["shift"] }),
     none({ from: "quote", fromModifiers: ["shift"] }),
-    ifLayer("upper-layer")(
-        mapping({
-            from: "return_or_enter",
-            fromModifiers: ["shift"],
-            to: "semicolon",
-            toModifiers: ["left_shift"]
-        })
-    ),
-    // mapping({ from: "return_or_enter", fromModifiers: ["shift"], to: "semicolon", toModifiers: ["left_shift"] }),
-    mapping({ from: "slash", fromModifiers: ["shift"], to: "slash", toModifiers: ["left_shift"] }),
-    mapping({
-        from: "right_shift",
-        fromModifiers: ["shift"],
-        to: "slash",
-        toModifiers: ["left_shift"]
-    }),
-    // Gate on upper-layer so sticky shift + comma re-enters the modifier layer instead of typing "<".
-    ifLayer("upper-layer")(mapping({ from: "comma", fromModifiers: ["shift"], to: "comma", toModifiers: ["left_shift"] }))
+    none({ from: "return_or_enter", fromModifiers: ["shift"] }),
+    none({ from: "right_shift", fromModifiers: ["shift"] }),
+    // Gate on upper-layer so sticky shift + comma re-enters the modifier layer instead of typing ";".
+    ifLayer("upper-layer")(mapping({ from: "comma", fromModifiers: ["shift"], to: "semicolon" })),
+    ifLayer("upper-layer")(mapping({ from: "period", fromModifiers: ["shift"], to: "semicolon", toModifiers: ["left_shift"] }))
 ];
 
 // == Symbol layer ===============================
-// ___  '   <   >   "   %   ~   &   (   )   _  ___
-// ___  !   -   +   =   #   `   |   {   }  ___
-// ___  ^   /   *   \  ___  @  EMO  [   ]   $
+// ___  '   <   >   "   %   ~   &   (   )   _ 
+// ___  !   -   +   =   #   `   |   {   }   ? 
+// ___  ^   /   *   $   \   @   .   [   ]  ___
 const symbolLayerLeft: KT.KarabinerMapping[] = [
     none({ from: "tab" }),
     mapping({ from: "q", to: "quote" }),
@@ -186,7 +160,8 @@ const symbolLayerLeft: KT.KarabinerMapping[] = [
     mapping({ from: "z", to: "6", toModifiers: ["right_shift"] }),
     mapping({ from: "x", to: "slash" }),
     mapping({ from: "c", to: "8", toModifiers: ["left_shift"] }),
-    mapping({ from: "v", to: "backslash" })
+    mapping({ from: "v", to: "4", toModifiers: ["left_shift"] }),
+    mapping({ from: "b", to: "backslash" })
 ].map(ifLayer("symbol-layer-left"));
 
 const symbolLayerRight: KT.KarabinerMapping[] = [
@@ -211,25 +186,21 @@ const symbolLayerRight: KT.KarabinerMapping[] = [
     mapping({ from: "semicolon", to: "slash", toModifiers: ["left_shift"] }),
     none({ from: "quote" }),
     mapping({ from: "return_or_enter", to: "slash", toModifiers: ["left_shift"] }),
-    mapping({ from: "n", to: "2", toModifiers: ["right_shift"] }),
-    mapping({
-        from: "m",
-        to: "spacebar",
-        toModifiers: ["left_control", "left_command"]
-    }),
+    mapping({ from: "n", to: "2", toModifiers: ["left_shift"] }),
+    mapping({ from: "m", to: "period" }),
     mapping({ from: "comma", to: "open_bracket" }),
     mapping({ from: "period", to: "close_bracket" }),
-    mapping({ from: "slash", to: "4", toModifiers: ["right_shift"] }),
-    mapping({ from: "right_shift", to: "4", toModifiers: ["right_shift"] })
+    none({ from: "slash" }),
+    none({ from: "right_shift" })
 ].map(ifLayer("symbol-layer-right"));
 
 // == Modifier layer =============================
-// TAB ⌘+Q ⌘+W ___ ⌘+R ⌘+T ___ ___ ___ ___ ___ BSP
-// ESC  ⇧   ^   ⌥   ⌘   ⇪  ___ ___ ___ ___ RET
-// ___ ⌘+Z ⌘+X ⌘+C ⌘+V ___ ___ ___ ___ ___ ___
+// ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___
+// ___  ⇧   ^   ⌥   ⌘   ⇪  ___ ___ ___ ___ RET
+// ___ ___ ___ ___ ___ ___ ___ ___ ___  .  ___
 //                       SPC
 //
-// TAB/ESC/SPC/RET/BSP prevent rollover mistakes while typing
+// RET and SPC prevent rollover mistakes while typing
 
 function commaIgnore(key: string): KT.KarabinerMapping {
     return {
@@ -240,45 +211,45 @@ function commaIgnore(key: string): KT.KarabinerMapping {
 }
 
 const modifierLayer: KT.KarabinerMapping[] = [
-    mapping({ from: "tab", to: ["comma", "tab"] }),
-    mapping({ from: "q", to: "q", toModifiers: ["left_command"] }),
-    mapping({ from: "w", to: "w", toModifiers: ["left_command"] }),
-    commaIgnore("e"),
-    mapping({ from: "r", to: "r", toModifiers: ["left_command"] }),
-    mapping({ from: "t", to: "t", toModifiers: ["left_command"] }),
-    commaIgnore("y"),
-    commaIgnore("u"),
-    commaIgnore("i"),
-    commaIgnore("o"),
-    commaIgnore("p"),
-    mapping({ from: "open_bracket", to: ["comma", "delete_or_backspace"] }),
-    commaIgnore("close_bracket"),
-    commaIgnore("backslash"),
-    mapping({ from: "delete_or_backspace", to: ["comma", "delete_or_backspace"] }),
-    mapping({ from: "caps_lock", to: ["comma", "escape"] }),
+    none({ from: "tab" }),
+    none({ from: "q" }),
+    none({ from: "w" }),
+    none({ from: "e" }),
+    none({ from: "r" }),
+    none({ from: "t" }),
+    none({ from: "y" }),
+    none({ from: "u" }),
+    none({ from: "i" }),
+    none({ from: "o" }),
+    none({ from: "p" }),
+    none({ from: "open_bracket" }),
+    none({ from: "close_bracket" }),
+    none({ from: "backslash" }),
+    none({ from: "delete_or_backspace" }),
+    none({ from: "caps_lock" }),
     stickyModifier({ from: "a", modifier: "left_shift" }),
     stickyModifier({ from: "s", modifier: "left_control" }),
     stickyModifier({ from: "d", modifier: "left_option" }),
     stickyModifier({ from: "f", modifier: "left_command" }),
     mapping({ from: "g", to: "caps_lock" }),
-    commaIgnore("h"),
-    commaIgnore("j"),
-    commaIgnore("k"),
-    commaIgnore("l"),
+    none({ from: "h" }),
+    none({ from: "j" }),
+    none({ from: "k" }),
+    none({ from: "l" }),
     mapping({ from: "semicolon", to: ["comma", "return_or_enter"] }),
-    commaIgnore("quote"),
+    none({ from: "quote" }),
     mapping({ from: "return_or_enter", to: ["comma", "return_or_enter"] }),
-    commaIgnore("left_shift"),
-    mapping({ from: "z", to: "z", toModifiers: ["left_command"] }),
-    mapping({ from: "x", to: "x", toModifiers: ["left_command"] }),
-    mapping({ from: "c", to: "c", toModifiers: ["left_command"] }),
-    mapping({ from: "v", to: "v", toModifiers: ["left_command"] }),
-    commaIgnore("b"),
-    commaIgnore("n"),
-    commaIgnore("m"),
-    commaIgnore("period"),
-    commaIgnore("slash"),
-    commaIgnore("right_shift"),
+    none({ from: "left_shift" }),
+    none({ from: "z" }),
+    none({ from: "x" }),
+    none({ from: "c" }),
+    none({ from: "v" }),
+    none({ from: "b" }),
+    none({ from: "n" }),
+    none({ from: "m" }),
+    mapping({ from: "period", to: "period" }),
+    none({ from: "slash" }),
+    none({ from: "right_shift" }),
     mapping({ from: "spacebar", to: ["comma", "spacebar"] })
 ].map(ifLayer("modifier-layer"));
 
@@ -347,11 +318,7 @@ const navigationLayer: KT.KarabinerMapping[] = [
     mapping({ from: "i", to: "page_up" }),
     mapping({ from: "o", to: "end" }),
     none({ from: "p" }),
-    layerOff({
-        from: "open_bracket",
-        deactivate: "navigation-layer",
-        also: [hideNavigationLayerNotification, toKey("delete_or_backspace")]
-    }),
+    none({ from: "open_bracket" }),
     layerOff({
         from: "delete_or_backspace",
         deactivate: "navigation-layer",
@@ -401,7 +368,11 @@ const navigationLayer: KT.KarabinerMapping[] = [
     none({ from: "n" }),
     none({ from: "m" }),
     none({ from: "comma" }),
-    none({ from: "period" }),
+    layerOff({
+        from: "period",
+        deactivate: "navigation-layer",
+        also: [hideNavigationLayerNotification, toKey("delete_or_backspace")]
+    }),
     none({ from: "slash" }),
     none({ from: "right_shift" }),
     navigationLayerSpace
@@ -421,11 +392,7 @@ const visualModeLayer: KT.KarabinerMapping[] = [
     mapping({ from: "i", to: "page_down", toModifiers: ["left_shift"] }),
     mapping({ from: "o", to: "end", toModifiers: ["left_shift"] }),
     none({ from: "p" }),
-    layerOff({
-        from: "open_bracket",
-        deactivate: ["visual-mode-layer", "navigation-layer"],
-        also: [hideNavigationLayerNotification, toKey("delete_or_backspace")]
-    }),
+    none({ from: "open_bracket" }),
     layerOff({
         from: "delete_or_backspace",
         deactivate: ["visual-mode-layer", "navigation-layer"],
@@ -471,7 +438,11 @@ const visualModeLayer: KT.KarabinerMapping[] = [
     none({ from: "n" }),
     none({ from: "m" }),
     none({ from: "comma" }),
-    none({ from: "period" }),
+    layerOff({
+        from: "period",
+        deactivate: ["visual-mode-layer", "navigation-layer"],
+        also: [hideNavigationLayerNotification, toKey("delete_or_backspace")]
+    }),
     none({ from: "slash" }),
     none({ from: "right_shift" }),
     visualModeLayerSpace
@@ -480,9 +451,9 @@ const visualModeLayer: KT.KarabinerMapping[] = [
     .map(ifLayer("visual-mode-layer"));
 
 // == Number layer ===============================
-// ___ ___ ___ ___ ___ ___ ___  7   8   9   p  ___
-// ___ ___ ___ ___ ___ ___ ___  4   5   6   ;
-// ___ ___ ___ ___ ___ ___ ___  1   2   3   /
+// ___ ___ ___ ___ ___ ___ ___  7   8   9  ___
+// ___ ___ ___ ___ ___ ___ ___  4   5   6  ___
+// ___ ___ ___ ___ ___ ___ ___  1   2   3  ___
 //                        0
 const numberLayer: KT.KarabinerMapping[] = [
     none({ from: "tab" }),
@@ -495,7 +466,7 @@ const numberLayer: KT.KarabinerMapping[] = [
     mapping({ from: "u", to: "7" }),
     mapping({ from: "i", to: "8" }),
     mapping({ from: "o", to: "9" }),
-    simple({ key: "p" }),
+    none({ from: "p" }),
     none({ from: "open_bracket" }),
     none({ from: "close_bracket" }),
     none({ from: "backslash" }),
@@ -513,9 +484,9 @@ const numberLayer: KT.KarabinerMapping[] = [
     mapping({ from: "j", to: "4" }),
     mapping({ from: "k", to: "5" }),
     mapping({ from: "l", to: "6" }),
-    simple({ key: "semicolon" }),
+    none({ from: "semicolon" }),
     none({ from: "quote" }),
-    mapping({ from: "return_or_enter", to: "semicolon" }),
+    none({ from: "return_or_enter" }),
     none({ from: "left_shift" }),
     none({ from: "z" }),
     none({ from: "x" }),
@@ -526,8 +497,8 @@ const numberLayer: KT.KarabinerMapping[] = [
     mapping({ from: "m", to: "1" }),
     mapping({ from: "comma", to: "2" }),
     mapping({ from: "period", to: "3" }),
-    simple({ key: "slash" }),
-    mapping({ from: "right_shift", to: "slash" }),
+    none({ from: "slash" }),
+    none({ from: "right_shift" }),
     mapping({ from: "spacebar", to: "0" })
 ]
     .map(ifLayer("number-layer"))
@@ -536,7 +507,7 @@ const numberLayer: KT.KarabinerMapping[] = [
 // == Function layer =============================
 // ___ ___ ___ ___ ___ ___ ___ F7  F8  F9  F12 ___
 // ___ ___ ___ ___ ___ ___ ___ F4  F5  F6  F11
-// ___ ___ ___ ___ ___ ___ ___ F1  F2  F3  F10
+// ___ ___ ___ ___ ___ ___ ___ F1  F2  F3  RSH(F10)
 const functionLayer: KT.KarabinerMapping[] = [
     none({ from: "tab" }),
     none({ from: "q" }),
@@ -575,8 +546,8 @@ const functionLayer: KT.KarabinerMapping[] = [
     mapping({ from: "m", to: "f1" }),
     mapping({ from: "comma", to: "f2" }),
     mapping({ from: "period", to: "f3" }),
-    mapping({ from: "slash", to: "f10" }),
-    none({ from: "right_shift" })
+    none({ from: "slash" }),
+    mapping({ from: "right_shift", to: "f10" })
 ]
     .map(ifLayer("number-layer"))
     .map(ifLayer("function-layer"));
